@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ms Lê Hằng English - Luyện Tập Lớp Học Sáng Tạo</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        :root {
+            --primary: #8854C0;
+            --secondary: #FDCB6E;
+            --accent: #00C9A7;
+            --correct: #00D26A;
+            --wrong: #FF4757;
+            --text-dark: #2D3436;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', 'Nunito', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #FF9FF3, #FDCB6E, #00C9A7, #8854C0, #74B9FF);
+            background-size: 400% 400%;
+            animation: gradientMove 15s ease infinite;
+            position: relative;
+            padding: 15px 8px 100px 8px;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating decoration layer */
+        .decorations-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .floating-item {
+            position: absolute;
+            opacity: 0.25;
+            animation: floatSlow 20s linear infinite;
+        }
+
+        @keyframes floatSlow {
+            0% { transform: translateY(110vh) rotate(0deg) scale(0.8); }
+            100% { transform: translateY(-10vh) rotate(360deg) scale(1.2); }
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 3D shadow style buttons */
+        .gamified-btn {
+            border-bottom: 5px solid #CBD5E1;
+            transition: all 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .gamified-btn:hover:not(.disabled) {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .gamified-btn:active:not(.disabled) {
+            transform: translateY(2px) scale(0.98);
+            border-bottom-width: 2px;
+        }
+
+        /* Correct/Wrong Visual Highlights */
+        .option-btn.correct {
+            background-color: #D4EDDA !important;
+            border-color: var(--correct) !important;
+            border-bottom: 5px solid #219653 !important;
+            color: #155724 !important;
+        }
+
+        .option-btn.wrong {
+            background-color: #FCE8E6 !important;
+            border-color: var(--wrong) !important;
+            border-bottom: 5px solid #EB5757 !important;
+            color: #A83232 !important;
+        }
+
+        .option-btn.disabled {
+            cursor: default;
+            opacity: 0.95;
+        }
+
+        /* Shake animation for errors */
+        .shake {
+            animation: shakeWidget 0.45s ease;
+        }
+
+        @keyframes shakeWidget {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        /* Active state for navigation tabs */
+        .tab-btn.active {
+            background: var(--primary);
+            color: white !important;
+            border-color: #713BB0;
+            border-bottom: 5px solid #5F27CD;
+            box-shadow: 0 6px 15px rgba(136, 84, 192, 0.45);
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Background elements -->
+    <div class="decorations-container">
+        <!-- Kitten SVG -->
+        <svg class="floating-item" style="left: 5%; animation-duration: 25s; animation-delay: 0s;" width="45" height="45" viewBox="0 0 24 24" fill="#ffffff">
+            <path d="M12 2c-1.1 0-2 .9-2 2v.1c-.6.3-1.1.7-1.5 1.2L7.3 4.1C6.9 3.7 6.3 3.7 6 4s-.3.9 0 1.2l1.6 1.6C7.2 7.4 7 8.2 7 9c0 2.2 1.4 4.1 3.4 4.7l-.4.3c-.6.4-1 1-1 1.7 0 1.1.9 2 2 2s2-.9 2-2c0-.7-.4-1.3-1-1.7l-.4-.3C15.6 13.1 17 11.2 17 9c0-.8-.2-1.6-.6-2.2l1.6-1.6c.3-.3.3-.9 0-1.2s-.9-.3-1.2 0l-1.2 1.2c-.4-.5-.9-.9-1.5-1.2V4c0-1.1-.9-2-2-2zm-3 7c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1zm6 0c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1z"/>
+        </svg>
+        <!-- Star SVG -->
+        <svg class="floating-item" style="left: 25%; animation-duration: 18s; animation-delay: 2s;" width="35" height="35" viewBox="0 0 24 24" fill="#ffffff">
+            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+        </svg>
+        <!-- Cloud SVG -->
+        <svg class="floating-item" style="left: 55%; animation-duration: 22s; animation-delay: 5s;" width="55" height="35" viewBox="0 0 24 24" fill="#ffffff">
+            <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/>
+        </svg>
+        <!-- Strawberry SVG -->
+        <svg class="floating-item" style="left: 85%; animation-duration: 28s; animation-delay: 1s;" width="30" height="40" viewBox="0 0 24 24" fill="#ffffff">
+            <path d="M12 2c-.55 0-1 .45-1 1v1.12C8.36 4.54 6.13 6.4 5.33 9.06c-.63 2.11-.27 4.31.98 6.03l5.02 5.02c.39.39 1.02.39 1.41 0l5.02-5.02c1.24-1.72 1.6-3.92.98-6.03-.8-2.66-3.03-4.52-5.67-4.94V3c0-.55-.45-1-1-1zm-3 7c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm6 4c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z"/>
+        </svg>
+    </div>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="container">
+        <!-- Brand Header with small profile banner -->
+        <header class="text-center mb-4 text-white drop-shadow-md">
+            <div class="inline-flex items-center gap-2 bg-black/35 px-4 py-1.5 rounded-full text-[11px] font-black border border-white/20 mb-2">
+                <i class="fa-solid fa-graduation-cap text-[#FDCB6E]"></i> Giáo viên tạo: Ms Lê Hằng English
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-black tracking-wide flex items-center justify-center gap-2">
+                🌟 Ôn Tập Tiếng Anh Siêu Cấp 🌟
+            </h1>
+        </header>
+
+        <!-- Dynamic Warning Banner -->
+        <div class="bg-[#FFEAA7] border-4 border-[#FDCB6E] rounded-2xl p-4 mb-4 shadow-lg transform -rotate-[0.5deg]">
+            <h3 class="text-[#D63031] text-md font-black flex items-center justify-center gap-2 mb-1.5 text-center">
+                ⚠️ LỜI NHẮC CỰC KỲ QUAN TRỌNG ⚠️
+            </h3>
+            <p class="text-xs sm:text-sm text-[#2D3436] font-bold text-center leading-relaxed">
+                Chỉ có đọc kỹ giải thích ngay sau mỗi câu, sau đó ghi lại từ vựng/cấu trúc mới vào vở để học thì mới thực sự giỏi lên.<br>
+                Làm cho xong mà không đọc giải thích hay đọc qua loa không ghi chép thì chỉ tốn thời gian vô ích!<br>
+                <span class="text-[#8854C0] font-black">* Kéo tới đâu, làm tới đó! *</span>
+            </p>
+        </div>
+
+        <!-- Exercise Navigation Tabs Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-2 mb-4" id="tabs-container"></div>
+
+        <!-- Quiz Container Box -->
+        <div id="active-quiz-container"></div>
+    </div>
+
+    <!-- Floating Sticky Bottom Scoreboard and Submission Bar -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white shadow-[0_-8px_30px_rgba(0,0,0,0.15)] py-3.5 px-6 flex justify-between items-center z-50 border-t-4 border-[#8854C0]">
+        <div class="flex items-center gap-2 text-md sm:text-lg font-black text-[#8854C0]" id="footer-score-display">
+            ⭐ Điểm của con: 0
+        </div>
+        <button class="bg-[#00D26A] text-white border-b-4 border-[#219653] hover:translate-y-[-2px] active:translate-y-[2px] active:border-b-2 hover:shadow-[0_6px_18px_rgba(0,210,106,0.4)] px-5 sm:px-8 py-2.5 rounded-full text-sm sm:text-md font-black transition-all flex items-center gap-2" onclick="gradeExam()">
+            NỘP BÀI <i class="fa-solid fa-paper-plane animate-bounce text-xs"></i>
+        </button>
+    </div>
+
+    <!-- Score Overlay popup dialogues -->
+    <div id="gradeModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden justify-center items-center z-[10000] p-4">
+        <div class="bg-white rounded-[30px] p-6 sm:p-8 max-w-lg w-full text-center shadow-2xl border-6 border-[#8854C0] transform scale-90 transition-transform duration-300" id="modal-card">
+            <div class="text-xl font-black text-[#8854C0] mb-2">🌟 KẾT QUẢ BÀI LÀM CỦA CON 🌟</div>
+            <div class="text-4xl font-black text-[#00D26A] my-3 drop-shadow-md" id="scoreDisplay">0 / 0</div>
+            <div class="text-xs sm:text-sm leading-relaxed text-[#4A5568] font-bold mb-5 bg-slate-50 p-4 rounded-xl border border-slate-100" id="feedbackDisplay">Loading...</div>
+            <button class="bg-[#8854C0] text-white border-b-4 border-[#5F27CD] px-6 py-3 font-black text-sm rounded-xl hover:scale-105 active:scale-95 transition-all w-full" onclick="closeGradeModal()">
+                LÀM LẠI & HỌC TIẾP 📚
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Web Audio API Synthesizer (No external links)
+        const playSfx = (type) => {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                if (type === 'correct') {
+                    // Chime sound effect
+                    const osc1 = ctx.createOscillator();
+                    const osc2 = ctx.createOscillator();
+                    const gainNode = ctx.createGain();
+
+                    osc1.type = 'triangle';
+                    osc1.frequency.setValueAtTime(523.25, ctx.currentTime); // C5
+                    osc1.frequency.exponentialRampToValueAtTime(1046.50, ctx.currentTime + 0.15); // C6
+
+                    osc2.type = 'sine';
+                    osc2.frequency.setValueAtTime(659.25, ctx.currentTime + 0.05); // E5
+                    osc2.frequency.exponentialRampToValueAtTime(1318.51, ctx.currentTime + 0.20); // E6
+
+                    gainNode.gain.setValueAtTime(0, ctx.currentTime);
+                    gainNode.gain.linearRampToValueAtTime(0.25, ctx.currentTime + 0.05);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.35);
+
+                    osc1.connect(gainNode);
+                    osc2.connect(gainNode);
+                    gainNode.connect(ctx.destination);
+
+                    osc1.start();
+                    osc2.start();
+                    osc1.stop(ctx.currentTime + 0.35);
+                    osc2.stop(ctx.currentTime + 0.35);
+                } else if (type === 'wrong') {
+                    // "Téo teo tèo" sound effect
+                    const frequencies = [220, 185, 147];
+                    const duration = 0.18;
+
+                    frequencies.forEach((freq, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(freq, ctx.currentTime + (idx * duration));
+                        
+                        gain.gain.setValueAtTime(0, ctx.currentTime + (idx * duration));
+                        gain.gain.linearRampToValueAtTime(0.12, ctx.currentTime + (idx * duration) + 0.02);
+                        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + (idx * duration) + duration - 0.02);
+
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        
+                        osc.start(ctx.currentTime + (idx * duration));
+                        osc.stop(ctx.currentTime + (idx * duration) + duration);
+                    });
+                }
+            } catch(e) {
+                console.warn("Audio Context blocked or unsupported: ", e);
+            }
+        };
+
+        // Confetti Engine
+        const activeConfetti = [];
+        const canvas = document.getElementById("confetti-canvas");
+        const ctxCanvas = canvas.getContext("2d");
+
+        function resizeConfettiCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", resizeConfettiCanvas);
+        resizeConfettiCanvas();
+
+        function createConfettiExplosion() {
+            for (let i = 0; i < 50; i++) {
+                activeConfetti.push({
+                    x: Math.random() * canvas.width,
+                    y: canvas.height + 20,
+                    size: Math.random() * 8 + 5,
+                    color: `hsl(${Math.random() * 360}, 95%, 65%)`,
+                    speedX: Math.random() * 10 - 5,
+                    speedY: -(Math.random() * 14 + 10),
+                    gravity: 0.3,
+                    rotation: Math.random() * 360,
+                    rotSpeed: Math.random() * 12 - 6
+                });
+            }
+        }
+
+        function updateConfetti() {
+            ctxCanvas.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = activeConfetti.length - 1; i >= 0; i--) {
+                const p = activeConfetti[i];
+                p.x += p.speedX;
+                p.y += p.speedY;
+                p.speedY += p.gravity;
+                p.rotation += p.rotSpeed;
+
+                ctxCanvas.save();
+                ctxCanvas.translate(p.x, p.y);
+                ctxCanvas.rotate(p.rotation * Math.PI / 180);
+                ctxCanvas.fillStyle = p.color;
+                ctxCanvas.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+                ctxCanvas.restore();
+
+                if (p.y > canvas.height + 50) {
+                    activeConfetti.splice(i, 1);
+                }
+            }
+            requestAnimationFrame(updateConfetti);
+        }
+        requestAnimationFrame(updateConfetti);
+    </script>
+
+    <script>
+        const exercisesMeta = [
+            { id: "ex3", label: "Phần 1: Ex 3", title: "Exercise 3: Match the beginnings with the endings of the sentences." },
+            { id: "ex4_1", label: "Phần 2: Ex 4 (1)", title: "Exercise 4: Choose the best answer (Câu 1 - 25)." },
+            { id: "ex4_2", label: "Phần 3: Ex 4 (2)", title: "Exercise 4: Choose the best answer (Câu 26 - 50)." },
+            { id: "ex5", label: "Phần 4: Ex 5", title: "Exercise 5: Look at the pictures. Choose the most suitable word/phrase." },
+            { id: "ex6", label: "Phần 5: Ex 6", title: "Exercise 6: Find the CLOSET meaning word." },
+            { id: "ex7", label: "Phần 6: Ex 7", title: "Exercise 7: Find the OPPOSITE meaning word." },
+            { id: "ex8", label: "Phần 7: Ex 8", title: "Exercise 8: Put one of the words in each blank." },
+            { id: "ex9", label: "Phần 8: Ex 9", title: "Exercise 9: Put the verbs in brackets in the past simple form." },
+            { id: "ex10", label: "Phần 9: Ex 10", title: "Exercise 10: Put the words in brackets into the correct form." }
+        ];
+
+        const database = {
+            // MATCHING QUESTION
+            ex3: [
+                {
+                    id: "ex3_1",
+                    q: "Ghép nửa câu: <strong>1. We cooked meals</strong>",
+                    options: [
+                        "for old patients in a hospital. (d)",
+                        "because she can do good things for others. (a)",
+                        "to donate blood. (e)",
+                        "cleaning to avoid pollution. (b)",
+                        "from volunteers. (c)"
+                    ],
+                    ans: "for old patients in a hospital. (d)",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch nghĩa</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Chúng tôi đã nấu những bữa ăn cho các bệnh nhân lớn tuổi trong một bệnh viện."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Phân tích cú pháp & nghĩa của các phương án</p>
+                        <ul class="list-disc list-inside pl-3 space-y-1">
+                            <li><strong>meals for old patients...:</strong> Bữa ăn dành cho bệnh nhân già yếu (Hợp lý tuyệt đối về ý nghĩa và ngữ pháp).</li>
+                            <li><strong>meals because... / meals to donate...:</strong> Không tạo thành một mệnh đề có nghĩa đầy đủ logic.</li>
+                        </ul>
+                    `
+                },
+                {
+                    id: "ex3_2",
+                    q: "Ghép nửa câu: <strong>2. Mary feels happy</strong>",
+                    options: [
+                        "because she can do good things for others. (a)",
+                        "cleaning to avoid pollution. (b)",
+                        "from volunteers. (c)",
+                        "for old patients in a hospital. (d)",
+                        "to donate blood. (e)"
+                    ],
+                    ans: "because she can do good things for others. (a)",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch nghĩa</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Mary cảm thấy hạnh phúc bởi vì cô ấy có thể làm được những việc tốt cho mọi người."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Phân tích ngữ pháp</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Liên từ "because" (bởi vì) dẫn đầu một mệnh đề chỉ nguyên nhân giúp bổ sung lý do tại sao Mary thấy vui sướng khi làm việc tốt thiện nguyện.</p>
+                    `
+                },
+                {
+                    id: "ex3_3",
+                    q: "Ghép nửa câu: <strong>3. He always encourages his friends</strong>",
+                    options: [
+                        "to donate blood. (e)",
+                        "cleaning to avoid pollution. (b)",
+                        "from volunteers. (c)",
+                        "for old patients in a hospital. (d)",
+                        "because she can do good things for others. (a)"
+                    ],
+                    ans: "to donate blood. (e)",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch nghĩa</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Cậu ấy luôn luôn khuyến khích bạn bè của mình đi hiến máu nhân đạo."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Cấu trúc ngữ pháp</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Cấu trúc khuyên bảo, vận động: <strong>encourage + someone + to V-inf (khuyến khích ai đó làm gì)</strong>. Do vậy, việc kết hợp với "to donate blood" là hoàn hảo.</p>
+                    `
+                },
+                {
+                    id: "ex3_4",
+                    q: "Ghép nửa câu: <strong>4. Streets and beaches need</strong>",
+                    options: [
+                        "cleaning to avoid pollution. (b)",
+                        "from volunteers. (c)",
+                        "for old patients in a hospital. (d)",
+                        "to donate blood. (e)",
+                        "because she can do good things for others. (a)"
+                    ],
+                    ans: "cleaning to avoid pollution. (b)",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch nghĩa</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Đường phố và những bãi biển cần được dọn dẹp vệ sinh để tránh gây ô nhiễm."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Cấu trúc ngữ pháp</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Cấu trúc bị động đặc biệt với động từ "need": <strong>S (vật vô tri) + need + V-ing / to be V3-ed (Cái gì đó cần được làm gì)</strong>. Vì vậy "need cleaning" mang nghĩa bị động là cần được dọn dẹp.</p>
+                    `
+                },
+                {
+                    id: "ex3_5",
+                    q: "Ghép nửa câu: <strong>5. The street children received a lot of presents</strong>",
+                    options: [
+                        "from volunteers. (c)",
+                        "for old patients in a hospital. (d)",
+                        "to donate blood. (e)",
+                        "cleaning to avoid pollution. (b)",
+                        "because she can do good things for others. (a)"
+                    ],
+                    ans: "from volunteers. (c)",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch nghĩa</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Những trẻ em đường phố đã nhận được rất nhiều quà tặng từ những tình nguyện viên."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Giới từ</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Động từ <strong>receive something from someone (nhận cái gì từ ai)</strong>. "From volunteers" (từ các tình nguyện viên) là mảnh ghép hoàn chỉnh.</p>
+                    `
+                }
+            ],
+
+            // EXERCISE 4 - PART 1
+            ex4_1: [
+                {
+                    id: "ex4_1_1",
+                    q: "Many old people live in the ______ home to be cared for.",
+                    options: ["Nursing", "orphan", "community", "rural"],
+                    ans: "Nursing",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Nhiều người già sinh sống ở viện dưỡng lão để được chăm sóc tốt nhất."</p>
+                        <p class="font-bold text-sky-800 mt-2">Bước 2: Phân tích từ vựng 4 đáp án</p>
+                        <ul class="list-disc list-inside pl-3 space-y-1">
+                            <li><strong>A. Nursing (home) (n):</strong> viện dưỡng lão.</li>
+                            <li><strong>B. orphan (n/adj):</strong> trẻ mồ côi.</li>
+                            <li><strong>C. community (n):</strong> cộng đồng.</li>
+                            <li><strong>D. rural (adj):</strong> thuộc nông thôn.</li>
+                        </ul>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 3: Tại sao chọn đáp án này?</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Cụm từ cố định (Collocation) thông dụng trong Tiếng Anh: <strong>nursing home (viện dưỡng lão)</strong> là nơi sinh sống và chăm sóc sức khỏe cho người lớn tuổi.</p>
+                    `
+                },
+                {
+                    id: "ex4_1_2",
+                    q: "My class is doing an interesting ______.",
+                    options: ["Game", "activity", "project", "service"],
+                    ans: "project",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Lớp học của mình đang thực hiện một dự án học tập vô cùng thú vị."</p>
+                        <p class="font-bold text-sky-800 mt-2">Bước 2: Phân tích từ vựng 4 đáp án</p>
+                        <ul class="list-disc list-inside pl-3 space-y-1">
+                            <li><strong>A. Game (n):</strong> trò chơi.</li>
+                            <li><strong>B. activity (n):</strong> hoạt động.</li>
+                            <li><strong>C. project (n):</strong> dự án, chương trình học tập nghiên cứu.</li>
+                            <li><strong>D. service (n):</strong> dịch vụ.</li>
+                        </ul>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 3: Tại sao chọn đáp án này?</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Động từ đi kèm là "do a project" (thực hiện/làm một dự án). Do đó chọn "project" là thích hợp nhất về cả mặt cấu trúc lẫn nghĩa cảnh.</p>
+                    `
+                },
+                {
+                    id: "ex4_1_3",
+                    q: "I ______ my blood once a year.",
+                    options: ["Give", "exchange", "donate", "collect"],
+                    ans: "donate",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Tôi hiến máu nhân đạo mỗi năm một lần."</p>
+                        <p class="font-bold text-sky-800 mt-2">Bước 2: Phân tích từ vựng 4 đáp án</p>
+                        <ul class="list-disc list-inside pl-3 space-y-1">
+                            <li><strong>A. Give (v):</strong> đưa, cho.</li>
+                            <li><strong>B. exchange (v):</strong> trao đổi.</li>
+                            <li><strong>C. donate (v):</strong> quyên góp, hiến (máu, tạng).</li>
+                            <li><strong>D. collect (v):</strong> thu gom, sưu tầm.</li>
+                        </ul>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 3: Tại sao chọn đáp án này?</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Cụm từ chuyên ngành y khoa và cộng đồng: <strong>donate blood (hiến máu)</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex4_1_4",
+                    q: "At school, teachers also help students develop some ______ skills.",
+                    options: ["Plant", "life", "board", "paper"],
+                    ans: "life",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Ở trường học, các thầy cô giáo còn giúp học sinh phát triển các kỹ năng sống."</p>
+                        <p class="font-bold text-sky-800 mt-2">Bước 2: Phân tích từ vựng 4 đáp án</p>
+                        <ul class="list-disc list-inside pl-3 space-y-1">
+                            <li><strong>A. Plant (n):</strong> cây cối.</li>
+                            <li><strong>B. life (n):</strong> cuộc sống.</li>
+                            <li><strong>C. board (n):</strong> bảng viết.</li>
+                            <li><strong>D. paper (n):</strong> giấy.</li>
+                        </ul>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 3: Tại sao chọn đáp án này?</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Cụm từ ghép rất phổ biến: <strong>life skills (các kỹ năng sống)</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex4_1_5",
+                    q: "Last week the ______ gave food and drink to homeless people.",
+                    options: ["Teachers", "students", "volunteers", "children"],
+                    ans: "volunteers",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Tuần trước, các tình nguyện viên đã phát đồ ăn và nước uống cho những người vô gia cư."</p>
+                        <p class="font-bold text-sky-800 mt-2">Bước 2: Phân tích từ vựng 4 đáp án</p>
+                        <ul class="list-disc list-inside pl-3 space-y-1">
+                            <li><strong>A. Teachers (n):</strong> giáo viên.</li>
+                            <li><strong>B. students (n):</strong> học sinh.</li>
+                            <li><strong>C. volunteers (n):</strong> tình nguyện viên.</li>
+                            <li><strong>D. children (n):</strong> trẻ em.</li>
+                        </ul>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 3: Tại sao chọn đáp án này?</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Hoạt động phát đồ ăn miễn phí cho người nghèo vô gia cư là hành động nhân ái đặc trưng của <strong>volunteers (các tình nguyện viên)</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex4_1_6",
+                    q: "Some volunteers provide street kids ________ food and clothes.",
+                    options: ["With", "for", "of", "in"],
+                    ans: "With",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Một số tình nguyện viên cung cấp đồ ăn và quần áo cho trẻ em đường phố."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Cấu trúc giới từ</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Áp dụng công thức: <strong>provide someone WITH something (cung cấp cho ai cái gì)</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex4_1_7",
+                    q: "She really wants to raise money ________ poor children.",
+                    options: ["Of", "with", "for", "about"],
+                    ans: "for",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Cô ấy thực sự muốn quyên góp tiền vì trẻ em nghèo hiếu học."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Giới từ mục đích</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Quyên góp tiền cho ai/mục đích gì ta dùng giới từ chỉ đối tượng hưởng lợi: <strong>raise money FOR someone</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex4_1_8",
+                    q: "Could you talk _______ me ________ your volunteer work?",
+                    options: ["about/ on", "to/ on", "with/ about", "to/ about"],
+                    ans: "to/ about",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Cậu có thể nói chuyện với tớ về công việc tình nguyện của cậu được không?"</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Phân tích cấu trúc</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Ta có cụm: <strong>talk to someone about something (nói chuyện với ai về vấn đề gì)</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex4_1_9",
+                    q: "If you need my help, don't hesitate to ask ________ it.",
+                    options: ["With", "to", "for", "about"],
+                    ans: "for",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Nếu bạn cần tôi giúp đỡ, đừng ngần ngại yêu cầu điều đó nhé."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Động từ đi kèm giới từ</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Động từ đề nghị/yêu cầu cái gì: <strong>ask for something</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex4_1_10",
+                    q: "We offered food ________ homeless kids last Tet holiday.",
+                    options: ["With", "for", "about", "on"],
+                    ans: "for",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Chúng mình đã quyên tặng thực phẩm cho trẻ em vô gia cư vào dịp Tết vừa rồi."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Cấu trúc động từ</p>
+                        <p class="pl-3 border-l-2 border-emerald-300"><strong>offer something FOR/TO someone (trao tặng/cung cấp cái gì cho ai)</strong>. Ở đây "for" là phương án duy nhất xuất hiện đúng ngữ cảnh.</p>
+                    `
+                },
+                {
+                    id: "ex4_1_11",
+                    q: "He is very rich. He wants to build a house for ______ people.",
+                    options: ["Unkind", "homeless", "rural", "elderly"],
+                    ans: "homeless",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Cậu ấy rất giàu có. Cậu ấy muốn xây một ngôi nhà tình thương dành cho người vô gia cư."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Từ vựng thích hợp</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Người không có nơi nương tựa, cần một căn nhà để ở là <strong>homeless people (những người vô gia cư)</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex4_1_12",
+                    q: "Mai often helps the ______ people.",
+                    options: ["Young", "rich", "old", "busy"],
+                    ans: "old",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Mai thường xuyên giúp đỡ những người lớn tuổi vượt đường hoặc làm việc nhà."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Từ vựng ngữ cảnh</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Trong hoạt động công ích xã hội, đối tượng cần sự trợ giúp sức khỏe và hoạt động thường nhật là <strong>the old people (người già)</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex4_1_13",
+                    q: "Her grandmother lives in the ______ to be cared for.",
+                    options: ["Park", "orphanage", "nursing home", "community"],
+                    ans: "nursing home",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Bà của cô ấy sinh sống trong viện dưỡng lão để nhận được sự chăm sóc y tế toàn diện."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Phân tích địa điểm</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Địa điểm sinh sống lý tưởng dành cho người cao tuổi là <strong>nursing home (viện dưỡng lão)</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex4_1_14",
+                    q: "We ______ litter around our school.",
+                    options: ["pick up", "clean", "donate", "exchange"],
+                    ans: "pick up",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Chúng mình nhặt rác xung quanh khuôn viên trường học."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Phrasal verb</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Cụm động từ <strong>pick up litter (nhặt rác thải)</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex4_1_15",
+                    q: "I donated some books to the ______ children yesterday.",
+                    options: ["Rich", "kind", "poor", "happy"],
+                    ans: "poor",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Hôm qua, tớ đã tặng một số cuốn sách học tập cho trẻ em nghèo."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Đối tượng nhận từ thiện</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Tặng sách vở cũ thường hướng tới đối tượng khó khăn: <strong>poor children (trẻ em nghèo, hoàn cảnh khó khăn)</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex4_1_16",
+                    q: "Nam ______ absent at the company’s meeting last Monday.",
+                    options: ["Was", "were", "is", "are"],
+                    ans: "Was",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Nam đã vắng mặt ở buổi họp của công ty vào thứ Hai tuần trước."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Thì Quá khứ đơn & Sự hòa hợp Chủ - Vị</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Mốc thời gian "last Monday" chỉ quá khứ. Chủ ngữ "Nam" là danh từ số ít ngôi thứ ba nên chọn TO BE là <strong>was</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex4_1_17",
+                    q: "I ______ English seven years ago.",
+                    options: ["Learned", "did learned", "learn", "learns"],
+                    ans: "Learned",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Tớ đã bắt đầu học Tiếng Anh từ bảy năm trước."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Thì quá khứ đơn</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Có từ nhận biết "ago" (trước đây) -> Dùng thì Quá khứ đơn. Động từ "learn" ở dạng quá khứ có quy tắc là <strong>learned</strong> (hoặc learnt).</p>
+                    `
+                },
+                {
+                    id: "ex4_1_18",
+                    q: "Jolie ______ the question exactly.",
+                    options: ["answears", "answered", "answeres", "answering"],
+                    ans: "answered",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Jolie đã trả lời câu hỏi một cách hoàn toàn chính xác."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Chia động từ</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Động từ quá khứ có quy tắc: <strong>answered</strong> (thêm đuôi -ed hợp lệ).</p>
+                    `
+                },
+                {
+                    id: "ex4_1_19",
+                    q: "A man ______ in front of your house.",
+                    options: ["standded", "Stood", "standes", "standing"],
+                    ans: "Stood",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Một người đàn ông đã đứng trước nhà của bạn."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Động từ bất quy tắc</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Quá khứ của động từ bất quy tắc "stand" là <strong>stood</strong>. Phương án "standded" là viết sai quy tắc.</p>
+                    `
+                },
+                {
+                    id: "ex4_1_20",
+                    q: "Lisa ______ a very beautiful portrait of her mother.",
+                    options: ["Drawed", "drew", "draws", "drawing"],
+                    ans: "drew",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Lisa đã vẽ một bức chân dung tuyệt đẹp về người mẹ kính yêu của cô ấy."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Thì quá khứ bất quy tắc</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Động từ "draw" chuyển sang dạng quá khứ cột 2 bất quy tắc là <strong>drew</strong>.</p>
+                    `
+                }
+            ],
+
+            // EXERCISE 4 - PART 2
+            ex4_2: [
+                {
+                    id: "ex4_2_21",
+                    q: "Mike is an ______. His parents died when he was a baby.",
+                    options: ["engineer", "astronaut", "orphan", "actress"],
+                    ans: "orphan",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Mike là một đứa trẻ mồ côi. Cha mẹ của cậu ấy qua đời khi cậu ấy còn là một đứa trẻ sơ sinh."</p>
+                        <p class="font-bold text-sky-800 mt-2">Bước 2: Định nghĩa từ vựng</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Một đứa trẻ mất cả cha lẫn mẹ được gọi là <strong>orphan (trẻ mồ côi)</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex4_2_22",
+                    q: "He works as a ______. He doesn’t get salary.",
+                    options: ["Volunteer", "singer", "farmer", "nurse"],
+                    ans: "Volunteer",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Cậu ấy làm việc như một tình nguyện viên. Cậu ấy không nhận lương."</p>
+                        <p class="font-bold text-sky-800 mt-2">Bước 2: Phân tích từ vựng</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Người tự nguyện cống hiến sức lực, thời gian cho cộng đồng mà không đòi hỏi thù lao hay lương thưởng là <strong>volunteer (tình nguyện viên)</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex4_2_23",
+                    q: "Children collected ______ for recycling.",
+                    options: ["new books", "plastic bottles", "rural areas", "shelters"],
+                    ans: "plastic bottles",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Trẻ em đã tiến hành thu gom chai nhựa cũ để mang đi tái chế."</p>
+                        <p class="font-bold text-sky-800 mt-2">Bước 2: Đồ vật tái chế</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Trong các đối tượng được liệt kê, <strong>plastic bottles (chai nhựa)</strong> là rác thải phổ biến nhất thích hợp cho hoạt động bảo vệ môi trường thu gom tái chế (recycling).</p>
+                    `
+                },
+                {
+                    id: "ex4_2_24",
+                    q: "I like ______ activities such as planting trees and cleaning in the park.",
+                    options: ["Sport", "indoor", "tutor", "community"],
+                    ans: "community",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Tớ thích các hoạt động cộng đồng như trồng cây xanh và dọn dẹp vệ sinh trong công viên."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Thuật ngữ</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Trồng cây, quét dọn nơi công cộng thuộc về nhóm <strong>community activities (các hoạt động cộng đồng)</strong> ích nước lợi nhà.</p>
+                    `
+                },
+                {
+                    id: "ex4_2_25",
+                    q: "Shall they throw the waste paper away, or do they ______?",
+                    options: ["Do", "throw", "recycle", "make"],
+                    ans: "recycle",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Liệu họ có vứt đống giấy vụn đó đi không, hay là họ đem đi tái chế?"</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Quan hệ tương phản</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Hành động tương phản, trái ngược hoàn toàn với việc "throw away" (vứt đi lãng phí) chính là <strong>recycle (tái chế để tái sử dụng)</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex4_2_26",
+                    q: "My sister ______ lots of flower on the balcony.",
+                    options: ["Plant", "planted", "did planted", "was plant"],
+                    ans: "planted",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Chị gái của tớ đã trồng rất nhiều hoa ngoài ban công."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Thì quá khứ đơn</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Động từ có quy tắc chia ở quá khứ là <strong>planted</strong> (thêm -ed chuẩn chỉnh).</p>
+                    `
+                },
+                {
+                    id: "ex4_2_27",
+                    q: "His uncle ______ a new house in the suburb.",
+                    options: ["Buyed", "was buyed", "did bought", "bought"],
+                    ans: "bought",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Chú của cậu ấy đã mua một căn nhà mới ở khu vực ngoại ô."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Động từ bất quy tắc</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Quá khứ cột 2 của "buy" là <strong>bought</strong>. Viết "buyed" là hoàn toàn sai chính tả.</p>
+                    `
+                },
+                {
+                    id: "ex4_2_28",
+                    q: "Where ______ they last weekend?",
+                    options: ["Was", "were", "be", "did be"],
+                    ans: "were",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Cuối tuần vừa rồi họ đã ở đâu thế?"</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Động từ TO BE trong quá khứ</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Chủ ngữ số nhiều "they" trong thì quá khứ đơn đi kèm động từ TO BE <strong>were</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex4_2_29",
+                    q: "My mother ______ to work this morning.",
+                    options: ["didn’t go", "not wont", "wasn’t went", "didn’t went"],
+                    ans: "didn’t go",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Sáng nay mẹ tớ không đi làm."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Cấu trúc câu phủ định quá khứ</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Công thức phủ định quá khứ đơn: <strong>S + didn't + V-inf (nguyên thể)</strong>. Do vậy chọn "didn't go" là chính xác tuyệt đối.</p>
+                    `
+                },
+                {
+                    id: "ex4_2_30",
+                    q: "The film that I ______ last night ______ very interesting.",
+                    options: ["see/ was", "saw/ were", "see/ wore", "saw/ was"],
+                    ans: "saw/ was",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Bộ phim mà tớ xem tối hôm qua thực sự rất thú vị."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Kết hợp thì quá khứ</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Cả 2 vế đều xảy ra trong quá khứ ("last night"). "See" quá khứ là "saw". Chủ ngữ vế sau là "The film" (số ít) đi với TO BE "was" -> Chọn <strong>saw / was</strong>.</p>
+                    `
+                }
+            ],
+
+            // EXERCISE 5 - PICTURE BASED CHOOSE WORD
+            ex5: [
+                {
+                    id: "ex5_1",
+                    q: `
+                        <div class="flex flex-col items-center gap-3">
+                            <!-- Custom CSS Vector representing picking up litter -->
+                            <div class="w-48 h-48 bg-emerald-50 rounded-2xl border-4 border-[#00C9A7] flex items-center justify-center relative overflow-hidden shadow-inner">
+                                <div class="absolute inset-0 flex flex-col items-center justify-center p-2 text-center">
+                                    <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#8854C0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M3 6h18"/>
+                                        <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
+                                        <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+                                        <line x1="10" y1="11" x2="10" y2="17"/>
+                                        <line x1="14" y1="11" x2="14" y2="17"/>
+                                    </svg>
+                                    <span class="text-xs font-bold text-emerald-700 mt-2">🗑️ Rubbish Bin & Trash</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-slate-500 font-bold">Hãy chọn hành động mô tả đúng nhất hoạt động bảo vệ môi trường này:</span>
+                        </div>
+                    `,
+                    options: ["picking up litter", "watering plants", "cleaning the floor", "cooking a meal"],
+                    ans: "picking up litter",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch nghĩa</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Hành động nhặt rác thải nơi công cộng: <strong>picking up litter</strong>."</p>
+                        <p class="font-bold text-sky-800 mt-2">Bước 2: Phân tích đáp án</p>
+                        <ul class="list-disc list-inside pl-3 space-y-1">
+                            <li><strong>A. picking up litter:</strong> nhặt rác.</li>
+                            <li><strong>B. watering plants:</strong> tưới cây.</li>
+                            <li><strong>C. cleaning the floor:</strong> lau sàn nhà.</li>
+                            <li><strong>D. cooking a meal:</strong> nấu bữa ăn.</li>
+                        </ul>
+                    `
+                },
+                {
+                    id: "ex5_2",
+                    q: `
+                        <div class="flex flex-col items-center gap-3">
+                            <div class="w-48 h-48 bg-amber-50 rounded-2xl border-4 border-[#FDCB6E] flex items-center justify-center relative overflow-hidden shadow-inner">
+                                <div class="absolute inset-0 flex flex-col items-center justify-center p-2 text-center">
+                                    <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#F1c40f" stroke-width="2">
+                                        <rect x="3" y="8" width="18" height="12" rx="2"/>
+                                        <path d="M12 2v6M12 2l-3 3M12 2l3 3M7 8h10"/>
+                                    </svg>
+                                    <span class="text-xs font-bold text-amber-700 mt-2">🎁 Donation Gift Box</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-slate-500 font-bold">Hãy chọn cụm từ mô tả đúng hoạt động quyên tặng đồ này:</span>
+                        </div>
+                    `,
+                    options: ["making blankets", "donating clothes", "recycling", "providing class"],
+                    ans: "donating clothes",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch nghĩa</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Quyên góp quần áo cũ giúp đỡ đồng bào lũ lụt, hoàn cảnh khó khăn: <strong>donating clothes</strong>."</p>
+                    `
+                },
+                {
+                    id: "ex5_3",
+                    q: `
+                        <div class="flex flex-col items-center gap-3">
+                            <div class="w-48 h-48 bg-red-50 rounded-2xl border-4 border-rose-400 flex items-center justify-center relative overflow-hidden shadow-inner">
+                                <div class="absolute inset-0 flex flex-col items-center justify-center p-2 text-center">
+                                    <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#FF4757" stroke-width="2">
+                                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#FF4757"/>
+                                    </svg>
+                                    <span class="text-xs font-bold text-rose-700 mt-2">❤️ Love & Care for Patients</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-slate-500 font-bold">Hãy chọn cụm từ chỉ hoạt động nấu cháo/phát cơm tình thương cho các bệnh nhân nghèo:</span>
+                        </div>
+                    `,
+                    options: ["singing for the elderly", "offering meals for patients", "sweeping the street", "ironing clothes"],
+                    ans: "offering meals for patients",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch nghĩa</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Cung cấp các suất ăn tình nghĩa cho những người bệnh đang nằm điều trị: <strong>offering meals for patients</strong>."</p>
+                    `
+                },
+                {
+                    id: "ex5_4",
+                    q: `
+                        <div class="flex flex-col items-center gap-3">
+                            <div class="w-48 h-48 bg-blue-50 rounded-2xl border-4 border-sky-400 flex items-center justify-center relative overflow-hidden shadow-inner">
+                                <div class="absolute inset-0 flex flex-col items-center justify-center p-2 text-center">
+                                    <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#3498db" stroke-width="2">
+                                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                                    </svg>
+                                    <span class="text-xs font-bold text-sky-700 mt-2">📖 Volunteer English Teaching</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-slate-500 font-bold">Hãy chọn hành động của các tình nguyện viên giúp trẻ em vùng cao học chữ:</span>
+                        </div>
+                    `,
+                    options: ["teaching English", "exchanging things", "buying vegetables", "donating blood"],
+                    ans: "teaching English",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch nghĩa</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Hoạt động dạy học tiếng Anh miễn phí cho cộng đồng: <strong>teaching English</strong>."</p>
+                    `
+                },
+                {
+                    id: "ex5_5",
+                    q: `
+                        <div class="flex flex-col items-center gap-3">
+                            <div class="w-48 h-48 bg-purple-50 rounded-2xl border-4 border-violet-400 flex items-center justify-center relative overflow-hidden shadow-inner">
+                                <div class="absolute inset-0 flex flex-col items-center justify-center p-2 text-center">
+                                    <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#9b59b6" stroke-width="2">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="9" cy="7" r="4"/>
+                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                    </svg>
+                                    <span class="text-xs font-bold text-purple-700 mt-2">👵 Talking to Elderly People</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-slate-500 font-bold">Hành động của các tình nguyện viên trò chuyện, chia sẻ với người cao tuổi cô đơn:</span>
+                        </div>
+                    `,
+                    options: ["painting graffiti", "collecting rubbish on the beach", "talking to the elderly people", "raising people"],
+                    ans: "talking to the elderly people",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch nghĩa</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Hành động chia sẻ, tâm sự ngọt ngào cùng các cụ già neo đơn: <strong>talking to the elderly people</strong>."</p>
+                    `
+                }
+            ],
+
+            // EXERCISE 6 - CLOSET MEANING
+            ex6: [
+                {
+                    id: "ex6_1",
+                    q: "Jane is <u>good</u> at maths, so she will join the Tutoring project next week.",
+                    options: ["Bad", "excellent", "worse", "terrible"],
+                    ans: "excellent",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Jane rất giỏi toán, vì vậy cô ấy sẽ tham gia dự án Gia sư vào tuần tới."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Tìm từ đồng nghĩa với "good" (giỏi, xuất sắc)</p>
+                        <ul class="list-disc list-inside pl-3 space-y-1">
+                            <li><strong>excellent (adj):</strong> xuất sắc, ưu tú (gần nghĩa nhất).</li>
+                            <li><strong>bad / terrible (adj):</strong> tồi tệ, kém cỏi.</li>
+                        </ul>
+                    `
+                },
+                {
+                    id: "ex6_2",
+                    q: "The Birla Children s Village Hanoi was <u>set up</u> in 1987.",
+                    options: ["Started", "ended", "established", "began"],
+                    ans: "established",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Làng trẻ em Birla Hà Nội được thành lập vào năm 1987."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Tìm từ đồng nghĩa với "set up"</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Cụm động từ <strong>set up = establish (thành lập, thiết lập)</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex6_3",
+                    q: "My children like to <u>care for</u> their grandparents.",
+                    options: ["see after", "look at", "take care", "look after"],
+                    ans: "look after",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Các con tôi thích chăm sóc cho ông bà của chúng."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Cụm từ đồng nghĩa</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Cụm từ <strong>care for = look after = take care of (chăm sóc ai)</strong>. Phương án "take care" bị thiếu giới từ "of" nên phương án đầy đủ và đúng nhất là "look after".</p>
+                    `
+                },
+                {
+                    id: "ex6_4",
+                    q: "Students can <u>take part</u> in any project which they are interested in.",
+                    options: ["Apply", "come", "take", "participate"],
+                    ans: "participate",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Các bạn học sinh có thể tham gia vào bất kỳ dự án nào mà mình yêu thích."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Từ vựng đồng nghĩa</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Cụm từ <strong>take part in = participate in (tham gia vào cái gì)</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex6_5",
+                    q: "Did you go to <u>mountainous</u> areas to provide clothes and books for children last month?",
+                    options: ["Remote", "far", "near", "outskirts"],
+                    ans: "Remote",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Tháng trước cậu có đi tới các vùng miền núi để phát quần áo và sách vở cho trẻ em nghèo không?"</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Đồng nghĩa ngữ cảnh</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Vùng núi cao hẻo lánh hiểm trở thường đồng nghĩa với các khu vực <strong>remote areas (vùng sâu vùng xa, hẻo lánh)</strong>.</p>
+                    `
+                }
+            ],
+
+            // EXERCISE 7 - OPPOSITE MEANING
+            ex7: [
+                {
+                    id: "ex7_1",
+                    q: "Why don’t we <u>pick up</u> rubbish in the neighbourhood this weekend?",
+                    options: ["Take", "find", "collect", "throw"],
+                    ans: "throw",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Sao cuối tuần này tụi mình không cùng đi nhặt rác trong khu phố nhỉ?"</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Tìm từ trái nghĩa với "pick up" (nhặt lên)</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Trái nghĩa với nhặt rác làm sạch là <strong>throw (vứt, xả rác bừa bãi)</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex7_2",
+                    q: "Are there any negative effects about living in <u>rural</u> areas?",
+                    options: ["Mega", "industrial", "suburban", "urban"],
+                    ans: "urban",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Có ảnh hưởng tiêu cực nào khi sinh sống tại các khu vực nông thôn không?"</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Tìm từ trái nghĩa với "rural" (nông thôn)</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Trái nghĩa với nông thôn là <strong>urban (thuộc đô thị, thành phố)</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex7_3",
+                    q: "We are willing to help <u>poor</u> people in the streets",
+                    options: ["Famous", "broke", "rich", "homeless"],
+                    ans: "rich",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Chúng tôi sẵn lòng giúp đỡ những người nghèo khổ trên đường phố."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Tìm từ trái nghĩa với "poor" (nghèo)</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Trái nghĩa với poor là <strong>rich (giàu có, thịnh vượng)</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex7_4",
+                    q: "Let’s join hands to make our school <u>cleaner</u>.",
+                    options: ["Dirtier", "cleaner", "neater", "tidier"],
+                    ans: "Dirtier",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Hãy cùng chung tay làm cho trường học của chúng mình sạch sẽ hơn nào."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Tìm từ trái nghĩa với "cleaner" (sạch hơn)</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Trái nghĩa với sạch sẽ chính là bẩn thỉu: <strong>dirtier (dơ bẩn hơn)</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex7_5",
+                    q: "Yesterday, I <u>gave</u> some food and drinks to homeless people",
+                    options: ["Provided", "received", "sent", "donated"],
+                    ans: "received",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu gốc</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Hôm qua tớ đã phát đồ ăn nước uống cho người vô gia cư."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Tìm từ trái nghĩa với "gave" (trao đi, quyên tặng)</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Trái nghĩa với việc cho đi (give) là đón nhận lấy (nhận về): <strong>received (đã nhận)</strong>.</p>
+                    `
+                }
+            ],
+
+            // EXERCISE 8 - GAP FILL
+            ex8: [
+                {
+                    id: "ex8_1",
+                    q: "Acne ______ about 70% of young people between 12 and 25.",
+                    options: ["soybeans", "suncream", "affects", "early", "for", "tired"],
+                    ans: "affects",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu hoàn chỉnh</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Mụn trứng cá gây ảnh hưởng tới khoảng 70% người trẻ tuổi từ 12 đến 25 tuổi."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Phân tích ngữ pháp</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Chủ ngữ số ít "Acne" cần một động từ chia số ít đi kèm. Động từ <strong>affects (gây tác động, gây ảnh hưởng)</strong> có đuôi -s tương thích hoàn hảo.</p>
+                    `
+                },
+                {
+                    id: "ex8_2",
+                    q: "You should go to bed ______ and get enough sleep.",
+                    options: ["soybeans", "suncream", "affects", "early", "for", "tired"],
+                    ans: "early",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu hoàn chỉnh</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Bạn nên đi ngủ sớm và có giấc ngủ đủ giấc."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Cụm trạng từ</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Cụm từ quen thuộc: <strong>go to bed early (đi ngủ sớm)</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex8_3",
+                    q: "I get sunburn because I don't use ______.",
+                    options: ["soybeans", "suncream", "affects", "early", "for", "tired"],
+                    ans: "suncream",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu hoàn chỉnh</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Tớ bị cháy nắng vì tớ không bôi kem chống nắng."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Phân tích nghĩa</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Để tránh bị cháy nắng (sunburn), loại mỹ phẩm bảo vệ da cần dùng là <strong>suncream (kem chống nắng)</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex8_4",
+                    q: "We need vitamin A ______ our eyes.",
+                    options: ["soybeans", "suncream", "affects", "early", "for", "tired"],
+                    ans: "for",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu hoàn chỉnh</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Chúng ta cần vitamin A dành cho đôi mắt sáng khỏe."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Giới từ chỉ lợi ích</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Giới từ <strong>for (dành cho, có ích cho)</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex8_5",
+                    q: "Tofu is a product from ______.",
+                    options: ["soybeans", "suncream", "affects", "early", "for", "tired"],
+                    ans: "soybeans",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu hoàn chỉnh</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Đậu phụ là một sản phẩm giàu dinh dưỡng được làm từ hạt đậu nành."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Kiến thức từ vựng</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Đậu phụ (Tofu) được chế biến trực tiếp từ <strong>soybeans (đậu nành/đậu tương)</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex8_6",
+                    q: "If your eyes are ______, you can use eyedrops.",
+                    options: ["soybeans", "suncream", "affects", "early", "for", "tired"],
+                    ans: "tired",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu hoàn chỉnh</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Nếu đôi mắt của bạn mỏi mệt, bạn có thể sử dụng nước nhỏ mắt."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Từ vựng thích hợp</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Nước nhỏ mắt (eyedrops) dùng khi mắt gặp triệu chứng nhức mỏi, khô rát: <strong>tired eyes (đôi mắt mệt mỏi)</strong>.</p>
+                    `
+                }
+            ],
+
+            // EXERCISE 9 - PAST SIMPLE VERBS
+            ex9: [
+                {
+                    id: "ex9_1",
+                    q: "Mary and her friends ______ blankets for poor children in Hanoi last week. (donate)",
+                    options: ["donated", "donate", "donates", "was donate"],
+                    ans: "donated",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu hoàn chỉnh</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Tuần trước, Mary và các bạn của cô ấy đã trao tặng chăn ấm cho trẻ em nghèo ở Hà Nội."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Thì quá khứ đơn</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Nhận diện "last week" (tuần trước) -> Quá khứ đơn. Động từ "donate" có quy tắc thêm đuôi -ed thành <strong>donated</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex9_2",
+                    q: "When my father ______ young, he ______ be the most handsome boy in the village. (be) / (use to)",
+                    options: ["was / used to", "were / used to", "was / use to", "is / used to"],
+                    ans: "was / used to",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu hoàn chỉnh</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Khi bố tớ còn trẻ, ông ấy đã từng là chàng trai đẹp trai nhất làng đấy."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Cấu trúc thói quen quá khứ</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Chủ ngữ "my father" đi với TO BE quá khứ số ít là <strong>was</strong>. Cấu trúc đã từng làm gì trong quá khứ là <strong>used to + V-inf</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex9_3",
+                    q: "______ to see the concert yesterday? (you/ go)",
+                    options: ["Did you go", "You went", "Were you go", "Do you go"],
+                    ans: "Did you go",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu hoàn chỉnh</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Hôm qua bạn có đi xem buổi biểu diễn âm nhạc không?"</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Câu nghi vấn thì quá khứ đơn</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Công thức nghi vấn quá khứ với động từ thường: <strong>Did + S + V-inf (nguyên mẫu)?</strong> -> <strong>Did you go</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex9_4",
+                    q: "______ students of our school? (they/ be)",
+                    options: ["Were they", "Was they", "Did they be", "Are they"],
+                    ans: "Were they",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu hoàn chỉnh</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Trước đây họ có phải là học sinh của trường mình không?"</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: TO BE quá khứ đơn</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Câu hỏi nghi vấn quá khứ với TO BE: <strong>Were/Was + S + ...?</strong> Với chủ ngữ "they" (số nhiều), ta dùng <strong>Were they</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex9_5",
+                    q: "I ______ 'Go Green' organisation 10 years ago. (join)",
+                    options: ["joined", "join", "joins", "did joined"],
+                    ans: "joined",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu hoàn chỉnh</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Tớ đã tham gia vào tổ chức bảo vệ môi trường 'Sống Xanh' từ 10 năm trước."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Thì quá khứ đơn</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">"10 years ago" chỉ mốc quá khứ. Động từ có quy tắc "join" thêm đuôi -ed thành <strong>joined</strong>.</p>
+                    `
+                }
+            ],
+
+            // EXERCISE 10 - WORD FORM
+            ex10: [
+                {
+                    id: "ex10_1",
+                    q: "All our profits are re-invested in research and ______. (develop)",
+                    options: ["development", "developer", "developing", "developed"],
+                    ans: "development",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu hoàn chỉnh</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Tất cả lợi nhuận thu được của chúng tôi đều được tái đầu tư trực tiếp vào nghiên cứu và phát triển."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Cấu trúc song hành từ loại</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Liên từ "and" nối hai danh từ đồng cấp: "research" (danh từ sự nghiên cứu) song hành với danh từ sự phát triển: <strong>development (n)</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex10_2",
+                    q: "The homeless shelters are entirely staffed by ______ workers. (volunteer)",
+                    options: ["voluntary", "volunteers", "voluntarily", "volunteer"],
+                    ans: "voluntary",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu hoàn chỉnh</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Các mái ấm vô gia cư hoàn toàn được vận hành bởi đội ngũ nhân sự tình nguyện tự nguyện."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Vị trí của tính từ</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Đứng trước danh từ "workers" để bổ nghĩa cho danh từ cần một tính từ. Tính từ tự nguyện là <strong>voluntary (adj)</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex10_3",
+                    q: "The craft villagers are so ______. (skill)",
+                    options: ["skillful", "skills", "skillfully", "unskillful"],
+                    ans: "skillful",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu hoàn chỉnh</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Những người dân làng nghề thủ công thực sự rất khéo tay và tài hoa."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Tính từ đứng sau trạng từ mức độ</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Đứng sau cấu trúc "are so" ta cần một tính từ chỉ phẩm chất tích cực của người thợ thủ công: <strong>skillful (adj - khéo léo, lành nghề)</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex10_4",
+                    q: "Community ______ have a lot of positive effects on students. (serve)",
+                    options: ["services", "serves", "servants", "serving"],
+                    ans: "services",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu hoàn chỉnh</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Các dịch vụ công ích cộng đồng mang lại vô số bài học tích cực cho học sinh học hỏi."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Danh từ số nhiều làm chủ ngữ chính</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Động từ "have" ở số nhiều nên danh từ làm chủ ngữ chính phải là số nhiều: <strong>community services (các dịch vụ công ích cộng đồng)</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex10_5",
+                    q: "I’d like to work as a volunteer for a charity ______. (organize)",
+                    options: ["organization", "organizer", "organizational", "organized"],
+                    ans: "organization",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch câu hoàn chỉnh</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Tớ rất mong muốn được cống hiến như một tình nguyện viên cho một tổ chức từ thiện."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 2: Danh từ chỉ vật/tổ chức</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Charity <strong>organization (n - tổ chức từ thiện)</strong>.</p>
+                    `
+                }
+            ]
+        };
+
+        const shuffledOptionsCache = {};
+        const userAnswers = {}; // { questionId: { val: "abc", isCorrect: true/false } }
+        let activeTabId = "ex3";
+
+        // Pre-shuffle answers once to avoid jarring shuffles on re-render
+        const initShuffleCache = () => {
+            Object.keys(database).forEach(exId => {
+                database[exId].forEach(q => {
+                    if (q.options) {
+                        shuffledOptionsCache[q.id] = [...q.options].sort(() => Math.random() - 0.5);
+                    }
+                });
+            });
+        };
+
+        const updateFooterScore = () => {
+            let correctCount = 0;
+            Object.keys(userAnswers).forEach(key => {
+                if (userAnswers[key] && userAnswers[key].isCorrect) {
+                    correctCount++;
+                }
+            });
+            const currentScore = correctCount * 10;
+            document.getElementById("footer-score-display").innerHTML = `⭐ Điểm của con: ${currentScore}`;
+        };
+
+        const renderTabs = () => {
+            const container = document.getElementById("tabs-container");
+            let html = "";
+            exercisesMeta.forEach(meta => {
+                const activeClass = meta.id === activeTabId ? "active" : "";
+                html += `
+                    <button class="tab-btn bg-white/95 border-2 border-[#E4F1FE] border-b-4 border-slate-300 py-2 px-1 rounded-xl font-black text-[#4A5568] transition-all hover:scale-[1.03] active:scale-[0.98] active:border-b-2 text-[11px] sm:text-xs flex items-center justify-center text-center gap-1 ${activeClass}" onclick="switchTab('${meta.id}')">
+                        <i class="fa-solid fa-star text-amber-400 text-[10px]"></i> ${meta.label}
+                    </button>
+                `;
+            });
+            container.innerHTML = html;
+        };
+
+        const switchTab = (tabId) => {
+            activeTabId = tabId;
+            renderTabs();
+            renderActiveQuiz();
+        };
+
+        const renderActiveQuiz = () => {
+            const container = document.getElementById("active-quiz-container");
+            const activeMeta = exercisesMeta.find(m => m.id === activeTabId);
+            const questions = database[activeTabId];
+            
+            let html = `
+                <div class="bg-white rounded-[24px] p-4 sm:p-5 mb-6 shadow-xl border-4 border-[#E4F1FE]">
+                    <div class="text-sm sm:text-base font-black text-[#8854C0] mb-4 pb-2.5 border-b-4 border-dashed border-[#E4F1FE] flex items-center gap-1.5">
+                        <i class="fa-solid fa-wand-magic-sparkles animate-pulse"></i>
+                        <span>${activeMeta.title}</span>
+                    </div>
+            `;
+
+            questions.forEach((item, index) => {
+                const state = userAnswers[item.id];
+                const isAnswered = !!state;
+
+                html += `
+                    <div class="bg-slate-50 border-2 border-slate-100 rounded-xl p-3.5 sm:p-4 mb-4 last:mb-0 transition-all" id="box_${item.id}">
+                        <div class="text-xs sm:text-sm font-black text-slate-800 mb-3 flex items-start gap-2 leading-relaxed">
+                            <span class="bg-[#8854C0] text-white px-2 py-0.5 rounded-lg text-[10px] font-black shadow-md whitespace-nowrap">Câu ${index + 1}</span>
+                            <div class="w-full text-slate-700">${item.q}</div>
+                        </div>
+                `;
+
+                html += `<div class="grid grid-cols-1 gap-2 ${isAnswered ? 'answered pointer-events-none' : ''}">`;
+                const options = shuffledOptionsCache[item.id] || item.options;
+                options.forEach(opt => {
+                    let btnClass = "bg-white border-2 border-slate-200 border-b-4 border-slate-300 text-slate-700";
+                    let iconClass = "fa-regular fa-circle text-slate-300";
+
+                    if (isAnswered) {
+                        if (opt === state.val) {
+                            if (state.isCorrect) {
+                                btnClass = "correct text-emerald-800";
+                                iconClass = "fa-solid fa-circle-check text-emerald-600";
+                            } else {
+                                btnClass = "wrong text-rose-800";
+                                iconClass = "fa-solid fa-circle-xmark text-rose-600";
+                            }
+                        } else if (opt === item.ans) {
+                            btnClass = "correct text-emerald-800";
+                            iconClass = "fa-solid fa-circle-check text-emerald-600";
+                        }
+                        btnClass += " disabled";
+                    }
+
+                    html += `
+                        <button class="gamified-btn option-btn rounded-xl py-2.5 px-3.5 font-black text-xs text-left flex justify-between items-center gap-2.5 transition-all ${btnClass}" onclick="checkMcq(this, '${opt.replace(/'/g, "\\'")}', '${item.ans.replace(/'/g, "\\'")}', '${item.id}')">
+                            <span>${opt}</span>
+                            <i class="${iconClass} text-xs sm:text-sm shrink-0"></i>
+                        </button>
+                    `;
+                });
+                html += `</div>`;
+
+                // Detailed explanation box (displayed instantly after answering)
+                html += `
+                        <div class="mt-3 bg-[#F0F7FF] border-l-4 border-sky-600 rounded-lg p-3.5 hidden transition-all duration-300 animate-fadeIn" id="exp_${item.id}">
+                            <div class="font-black text-sky-800 mb-1.5 text-xs flex items-center gap-1.5">
+                                <i class="fa-solid fa-graduation-cap text-[#8854C0]"></i> Giải thích chi tiết từ Cô Lê Hằng:
+                            </div>
+                            <div class="text-[11px] sm:text-xs text-slate-700 font-bold leading-relaxed">${item.exp}</div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+            container.innerHTML = html;
+
+            // Immediately show explanations for already answered questions
+            questions.forEach(item => {
+                if (userAnswers[item.id]) {
+                    const expBox = document.getElementById(`exp_${item.id}`);
+                    if (expBox) expBox.classList.remove("hidden");
+                }
+            });
+        };
+
+        const checkMcq = (element, selection, correctAnswer, id) => {
+            const parent = element.closest(".grid");
+            if (parent.classList.contains("answered")) return;
+
+            const isCorrect = selection === correctAnswer;
+            userAnswers[id] = { val: selection, isCorrect: isCorrect };
+
+            if (isCorrect) {
+                playSfx('correct');
+                createConfettiExplosion();
+            } else {
+                playSfx('wrong');
+                const qBox = element.closest("[id^='box_']");
+                qBox.classList.add("shake");
+                setTimeout(() => qBox.classList.remove("shake"), 500);
+            }
+
+            updateFooterScore();
+            renderActiveQuiz();
+        };
+
+        const gradeExam = () => {
+            let correctCount = 0;
+            let totalQuestions = 0;
+
+            const exercisesKeys = exercisesMeta.map(m => m.id);
+            exercisesKeys.forEach(key => {
+                database[key].forEach(q => {
+                    totalQuestions++;
+                    if (userAnswers[q.id] && userAnswers[q.id].isCorrect) {
+                        correctCount++;
+                    }
+                });
+            });
+
+            const scorePercent = (correctCount / totalQuestions) * 100;
+            const display = document.getElementById("scoreDisplay");
+            display.innerText = `${correctCount} / ${totalQuestions}`;
+
+            const feedback = document.getElementById("feedbackDisplay");
+            let message = "";
+
+            if (scorePercent < 50) {
+                message = "😢 <strong>Ms Lê Hằng nhắn nhủ:</strong><br>\"Điểm lần này chưa cao lắm, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!\"";
+            } else if (scorePercent >= 60 && scorePercent <= 80) {
+                message = "😉 <strong>Ms Lê Hằng nhắn nhủ:</strong><br>\"Con đã có tiến bộ khá ổn rồi, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!\"";
+            } else {
+                message = "🌟 <strong>Ms Lê Hằng nhắn nhủ:</strong><br>\"Làm tốt lắm, con cố gắng rinh điểm 10 tuyệt đối ở lần sau nha!\"";
+            }
+
+            feedback.innerHTML = message;
+            
+            const modal = document.getElementById("gradeModal");
+            const card = document.getElementById("modal-card");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            setTimeout(() => {
+                card.classList.remove("scale-90");
+                card.classList.add("scale-100");
+            }, 50);
+
+            if (scorePercent >= 80) {
+                createConfettiExplosion();
+                setTimeout(createConfettiExplosion, 350);
+            }
+        };
+
+        const closeGradeModal = () => {
+            const modal = document.getElementById("gradeModal");
+            const card = document.getElementById("modal-card");
+            card.classList.remove("scale-100");
+            card.classList.add("scale-90");
+            
+            setTimeout(() => {
+                modal.classList.remove("flex");
+                modal.classList.add("hidden");
+                // Clear answers to let them try again
+                Object.keys(userAnswers).forEach(k => delete userAnswers[k]);
+                updateFooterScore();
+                switchTab("ex3");
+            }, 150);
+        };
+
+        window.onload = () => {
+            initShuffleCache();
+            renderTabs();
+            renderActiveQuiz();
+            updateFooterScore();
+        };
+    </script>
+</body>
+</html>
